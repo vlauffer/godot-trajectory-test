@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://jcb4fmdddqqd"]
+
+[ext_resource type="Script" uid="uid://cxxudn0uyncda" path="res://vortex_spawner.gd" id="1_1bvp3"]
+[ext_resource type="Script" uid="uid://c0o30hrhcgfkq" path="res://circle_spawner.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://3wkw4gs1j3o4" path="res://trajectory_line.gd" id="3_h2yge"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7dm0k"]
+radius = 24.0
+
+[node name="Main" type="Node"]
+
+[node name="CircleSpawner" type="Area2D" parent="."]
+position = Vector2(-1896, -1104)
+script = ExtResource("1_ig7tw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CircleSpawner"]
+shape = SubResource("CircleShape2D_7dm0k")
+
+[node name="TrajectoryLine" type="Line2D" parent="."]
+position = Vector2(280, 408)
+default_color = Color(1, 0.15686275, 1, 1)
+script = ExtResource("3_h2yge")
+
+[node name="VortexSpawner" type="Node2D" parent="."]
+position = Vector2(568, 64)
+script = ExtResource("1_1bvp3")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 328)
+zoom = Vector2(0.21, 0.21)

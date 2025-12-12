@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://bhe32dwxk0vc7"]
+
+[ext_resource type="Texture2D" uid="uid://cqxxorea7niv4" path="res://icon.svg" id="1_p66nt"]
+[ext_resource type="Script" uid="uid://h1ck502bqapg" path="res://gravity_vortex.gd" id="1_r4nsy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r4nsy"]
+radius = 12508.424
+
+[node name="GravityVortex" type="Area2D"]
+script = ExtResource("1_r4nsy")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_p66nt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_r4nsy")
+debug_color = Color(0.7764706, 0.96862745, 0.9764706, 0.101960786)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

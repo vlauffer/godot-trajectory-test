@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://8bbku756gcml"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j8m7p"]
+radius = 24.0
+
+[node name="Circle" type="RigidBody2D" groups=["circle"]]
+self_modulate = Color(0.68513095, 0.65595835, 0.73570144, 1)
+mass = 1.5
+can_sleep = false
+contact_monitor = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_j8m7p")
+debug_color = Color(0.93768984, 2.5894344e-05, 0.6553341, 0.41960785)
